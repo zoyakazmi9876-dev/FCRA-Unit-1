@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Financial Credit & Risk Analysis - Core Lecture Deck</title>
+<style>
+    /* CSS RESET & CORE TYPOGRAPHY */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+        font-family: 'Helvetica Neue', Arial, sans-serif; 
+        background-color: #f4f6f9; 
+        color: #333333;
+        -webkit-font-smoothing: antialiased;
+    }
+    
+    /* PRESENTATION CONTAINER */
+    .deck-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* INDIVIDUAL SLIDE STRUCTURE (16:9 Consultative Grid) */
+    .slide {
+        background: #ffffff;
+        border-radius: 4px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 50px 60px;
+        margin-bottom: 50px;
+        position: relative;
+        min-height: 650px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: 8px solid #0A2540; /* Executive Navy Blue signature brand */
+        overflow: hidden;
+    }
+
+    /* TITLE SLIDE VARIANT */
+    .slide.title-slide {
+        background: linear-gradient(135deg, #0A2540 0%, #1A365D 100%);
+        color: #ffffff;
+        border-left: none;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 80px;
+    }
+
+    /* HEADER STYLING */
+    .slide-header {
+        margin-bottom: 30px;
+    }
+    .slide-tag {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #D4AF37; /* Warm Gold */
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: inline-block;
+    }
+    .slide-title {
+        font-size: 2.2rem;
+        color: #0A2540;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+    }
+    .title-slide .slide-title {
+        color: #ffffff;
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+    }
+
+    /* CONTENT LAYOUTS */
+    .slide-body {
+        flex-grow: 1;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: #4A5568;
+    }
+
+    /* MULTI-COLUMN GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+
+    /* CARD COMPONENTS */
+    .card {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 4px;
+        padding: 24px;
+        transition: all 0.3s ease;
+    }
+    .card h4 {
+        color: #0A2540;
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+    .card.highlight {
+        border-top: 4px solid #D4AF37;
+    }
+
+    /* LECTURE PLAN INTERACTION BLOCKS (Discussion & Activity) */
+    .interaction-panel {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .panel-block {
+        padding: 20px;
+        border-radius: 4px;
+    }
+    .panel-discussion {
+        background-color: #EBF8FF;
+        border-left: 4px solid #3182CE;
+    }
+    .panel-activity {
+        background-color: #F0FFF4;
+        border-left: 4px solid #38A169;
+    }
+    .panel-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
+    .panel-discussion .panel-title { color: #2B6CB0; }
+    .panel-activity .panel-title { color: #2F855A; }
+
+    /* FOOTER STYLING */
+    .slide-footer {
+        margin-top: 40px;
+        padding-top: 15px;
+        border-top: 1px solid #E2E8F0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: #A0AEC0;
+    }
+    .title-slide .slide-footer {
+        border-top: none;
+        color: rgba(255,255,255,0.6);
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* METRIC & FORMULA STYLING */
+    .formula-box {
+        background: #0A2540;
+        color: #ffffff;
+        padding: 20px;
+        border-radius: 4px;
+        text-align: center;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.3rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin: 20px 0;
+    }
+
+    /* UTILITIES & LISTS */
+    ul { list-style-position: inside; margin-left: 5px; }
+    li { margin-bottom: 8px; }
+    strong { color: #0A2540; }
+    .title-slide p { font-size: 1.3rem; color: #CBD5E0; margin-bottom: 40px; }
+    
+</style>
+</head>
+<body>
+
+<div class="deck-container">
+
+    <div class="slide title-slide">
+        <div class="slide-tag" style="color: #D4AF37;">Core Curriculum Presentation</div>
+        <div class="slide-title">Financial Credit and Risk Analysis</div>
+        <p>A Comprehensive Framework on Lending Architecture, Risk Mitigation, &amp; Structural Credit Facilities</p>
+        <div style="font-size: 1.1rem; color: #ffffff; font-weight: 500;">
+            Faculty: Ms. Zoya Kazmi &nbsp;|&nbsp; Master Lecture Series
+        </div>
+        <div class="slide-footer">
+            <span>Corporate Finance &amp; Banking Track</span>
+            <span>Slide 1</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 1 &bull; Core Fundamentals</div>
+            <div class="slide-title">Introduction to Financial Credit: Meaning &amp; Objectives</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">What is Financial Credit?</h3>
+                    <p style="margin-bottom: 15px;">Financial Credit refers to the systemic ability of a borrower (individual, enterprise, or sovereign entity) to procure goods, secondary services, or hard capital in the present under a legally binding framework to repay the equivalent value alongside interest in the future[cite: 1].</p>
+                    <p>It acts as a primary economic engine driven by lender trust, extended predominantly via commercial banks, NBFCs, and capital markets[cite: 2].</p>
+                    <div class="card" style="margin-top: 15px; border-left: 4px solid #D4AF37;">
+                        <strong>Example Case:</strong> A commercial bank extends a structured term loan to an entrepreneur to establish a state-of-the-art production plant. This deployable allocation constitutes financial credit[cite: 3].
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">Five Strategic Objectives</h3>
+                    <ul style="list-style-type: square;">
+                        <li><strong>Economic Growth:</strong> Fuels national GDP expansion via capital deployment and immediate consumption escalation.</li>
+                        <li><strong>Support to Businesses:</strong> Furnishes operational working capital and anchors long-term business infrastructural expansion.</li>
+                        <li><strong>Financial Inclusion:</strong> Enables localized small businesses and marginalized individuals to secure institutional wealth.</li>
+                        <li><strong>Profit for Lenders:</strong> Generates critical margins for financial intermediaries via custom risk-adjusted interest rates.</li>
+                        <li><strong>Liquidity Management:</strong> Optimizes temporal cash imbalances for credit-seeking entities.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Engagement (15 Min)</div>
+                    <p><strong>Discussion Prompt:</strong> Instruct students to survey their own financial behaviors. Have they used credit cards or consumer split-pay services? Why do healthy entities choose to borrow instead of liquidating savings?</p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">⏱️ Slot 3: Application Activity (15 Min)</div>
+                    <p><strong>Task:</strong> Have students whiteboard and isolate 3 distinct scenarios where an entity seeks credit. Classify each into pure <em>Personal Needs</em> vs. <em>Commercial/Business Needs</em> and justify the core rationale.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 2</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 2 &bull; Portfolio Protection</div>
+            <div class="slide-title">Credit Risk: Core Meaning &amp; Typologies</div>
+        </div>
+        <div class="slide-body">
+            <p style="margin-bottom: 20px;"><strong>Credit Risk Definition:</strong> The probability that a counterparty fails to fulfill obligations in accordance with agreed terms, resulting in full or partial loss of principal and interest components[cite: 4].</p>
+            
+            <div class="grid-3" style="margin-bottom: 25px;">
+                <div class="card highlight">
+                    <h4>1. Default Risk</h4>
+                    <p style="font-size: 0.95rem;">The structural hazard that a borrowing counterparty experiences acute insolvency or absolute asset failure, resulting in an inability to pay back the loan at all.</p>
+                </div>
+                <div class="card highlight">
+                    <h4>2. Downgrade Risk</h4>
+                    <p style="font-size: 0.95rem;">The risk that an independent agency downgrades a borrower's credit rating due to deteriorating finances, driving up risk profiles and hitting asset valuation.</p>
+                </div>
+                <div class="card highlight">
+                    <h4>3. Concentration Risk</h4>
+                    <p style="font-size: 0.95rem;">The systemic vulnerability arising from over-exposure to a single counterparty, connected conglomerate group, or specific industrial sector.</p>
+                </div>
+            </div>
+
+            <div class="card" style="background: #FFF5F5; border-color: #FEB2B2; padding: 15px;">
+                <strong style="color: #C53030;">Institutional Impact Analysis:</strong> Direct impairment of lender capital reserves &bull; Significant surge in toxic <strong>Non-Performing Assets (NPAs)</strong> &bull; Structural degradation of capital adequacy ratios[cite: 5, 6].
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Engagement &bull; Case Scenario</div>
+                    <p><strong>Prompt:</strong> Present an unexpected retail/corporate default scenario. Ask: <em>"If a primary corporate borrower collapses today, what cascading risks impact the bank's depositors?"</em></p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: AI-Augmented Application</div>
+                    <p><strong>Activity:</strong> Distribute 3 brief corporate risk profiles. Students parse data to isolate whether the entity presents primarily Default, Downgrade, or Concentration risks.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Faculty: Ms. Zoya Kazmi</span>
+            <span>Slide 3</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 3 &bull; Evaluation Architecture</div>
+            <div class="slide-title">Credit Analysis &amp; The Seven C's Underwriting Framework</div>
+        </div>
+        <div class="slide-body">
+            <p style="margin-bottom: 15px;"><strong>Credit Analysis</strong> is the structured analytical process deployed by risk teams to evaluate a borrower's creditworthiness, mapping internal metrics against external operational realities before sanctioning exposure[cite: 6].</p>
+            
+            <div class="grid-7" style="margin-bottom: 25px; text-align: center;">
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">1. Character</strong><p style="font-size:0.8rem; margin-top:5px;">Reputation, honesty &amp; past track record[cite: 7].</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">2. Capacity</strong><p style="font-size:0.8rem; margin-top:5px;">Free cash flows to service periodic obligations[cite: 7].</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">3. Capital</strong><p style="font-size:0.8rem; margin-top:5px;">Borrower net worth and skin in the game[cite: 8].</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">4. Collateral</strong><p style="font-size:0.8rem; margin-top:5px;">Assets pledged as a fallback safety net[cite: 8].</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">5. Conditions</strong><p style="font-size:0.8rem; margin-top:5px;">Macro trends and loan structuring terms[cite: 8].</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">6. Credit Score</strong><p style="font-size:0.8rem; margin-top:5px;">Quantitative track metrics (e.g., CIBIL data).</p></div>
+                <div class="card" style="padding: 12px; border-top: 3px solid #0A2540;"><strong style="font-size:0.9rem;">7. Consistency</strong><p style="font-size:0.8rem; margin-top:5px;">Stability of operational income channels.</p></div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Peer Evaluation Prompt</div>
+                    <p><strong>Discussion:</strong> <em>"If a close peer asks you for a major personal loan, what parameters do you run? Do you implicitly assess their character, capacity, or available collateral?"</em> [cite: 7, 8]</p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Structured Borrower Profile Activity</div>
+                    <p><strong>Task:</strong> Utilizing AI-generated profiles, student cohorts assume the role of an Underwriting Committee to score a complex corporate loan package across the Seven C's matrix.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 4</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 4 &bull; Procedural Execution</div>
+            <div class="slide-title">The Credit Analysis Process: End-to-End Workflow</div>
+        </div>
+        <div class="slide-body">
+            <p style="margin-bottom: 20px;">Evaluating a borrower requires moving systematically through a series of rigorous risk-containment gates[cite: 10]. Below is the standard underwriting operational pipeline:</p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: #F8FAFC; padding: 20px; border-radius: 4px; border: 1px solid #E2E8F0;">
+                <div style="text-align:center; flex:1;"><strong>1. Application</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Inward Submission</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>2. Data Gathering</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Financial &amp; Bureau Pulls</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>3. Financial Evaluation</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Ratio &amp; Cash Flow Analysis</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>4. Credit Scoring</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Statistical Modeling</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>5. Risk Assessment</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Mitigants &amp; Collateral Check</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>6. Loan Decision</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Sanction vs. Rejection</div></div>
+                <div style="color:#A0AEC0; font-weight:bold;">&rarr;</div>
+                <div style="text-align:center; flex:1;"><strong>7. Monitoring</strong><div style="font-size:0.8rem; color:#718096; margin-top:4px;">Post-Disbursal Review</div></div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Gatekeeper Discussion</div>
+                    <p><strong>Prompt:</strong> Ask students: <em>"Why can't we stop at Step 4 (Credit Scoring)? What qualitative aspects of risk necessitate moving all the way through to a formal Step 5 and Step 6 review?"</em></p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">⏱️ Slot 3: Operational Sequencing Activity</div>
+                    <p><strong>Task:</strong> Present a jumbled deck of credit process actions. Teams must rapidly reconstruct the sequence, justifying why structural monitoring occurs only post-disbursal.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 5</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 5 &bull; Legal Frameworks</div>
+            <div class="slide-title">Credit Process Architecture &amp; Legal Documentation</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">The Complete Life Cycle</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">The macroscopic credit infrastructure bridges corporate credit policy to long-term remedial recovery actions[cite: 11].</p>
+                    <ol style="font-size: 0.95rem; margin-left: 20px;">
+                        <li><strong>Credit Policy Formulation</strong> (Strategic Bounds)</li>
+                        <li><strong>Loan Origination</strong> (Customer Sourcing)</li>
+                        <li><strong>Credit Appraisal</strong> (Underwriting Window)</li>
+                        <li><strong>Sanctioning / Approval Approval</strong> (Authority Sign-off)</li>
+                        <li><strong>Documentation Signing</strong> (Legal Lock-in) [cite: 12]</li>
+                        <li><strong>Disbursal</strong> (Capital Inflow to Account)</li>
+                        <li><strong>Monitoring &amp; Recovery Actions</strong> (NPA Mitigation)</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">Core Legal Documentation</h3>
+                    <div style="font-size: 0.9rem; display: grid; gap: 8px;">
+                        <div class="card" style="padding: 10px;"><strong>Loan Agreement:</strong> The core binding legal contract defining interest, payment terms, and covenants[cite: 12].</div>
+                        <div class="card" style="padding: 10px;"><strong>KYC Documents:</strong> Critical identity validation frameworks (PAN, Aadhaar, Corporate Charters).</div>
+                        <div class="card" style="padding: 10px;"><strong>Financial Proofs:</strong> Verified Income Statements, Audited Balance Sheets, Tax Filings.</div>
+                        <div class="card" style="padding: 10px;"><strong>Collateral Deeds:</strong> Clear property titles, lien marks, and mortgage registrations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Visual Engagement</div>
+                    <p><strong>Prompt:</strong> Display redacted copies of a standard retail loan agreement. Ask students to spot the legal clauses that protect the bank if a borrower defaults.</p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Document Verification Checklist Challenge</div>
+                    <p><strong>Activity:</strong> Teams match distinct loan profiles with required compliance checklists, catching missing documentation before final sign-off.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Faculty: Ms. Zoya Kazmi</span>
+            <span>Slide 6</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 6 &bull; Financial Engineering</div>
+            <div class="slide-title">Loan Pricing Structure &amp; Portfolio Profitability Analysis</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">Structuring Interest Rates</h3>
+                    <p style="font-size:0.95rem; margin-bottom:12px;">Lenders do not fix rates arbitrarily; pricing decisions must strategically cover the cost of capital, cover overheads, and price in counterparty risk[cite: 13].</p>
+                    
+                    <div class="formula-box">
+                        Loan Rate = Cost of Funds + Operating Costs + Risk Premium + Target Margin
+                    </div>
+                    
+                    <p style="font-size:0.9rem; color:#4A5568;">
+                        * <strong>Risk Premium:</strong> Escalates systematically based on structural counterparty credit risk[cite: 13].
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 12px;">Profitability Metrics</h3>
+                    <ul style="list-style-type: circle; font-size:0.95rem;">
+                        <li><strong>Net Interest Margin (NIM):</strong> The spread between interest income generated on credit facilities and interest expenses paid to depositors.</li>
+                        <li><strong>Return on Assets (ROA):</strong> Measures overall net profitability relative to the bank's total asset base.</li>
+                        <li><strong>Cost-to-Income Ratio:</strong> Gauges operational efficiency; a lower ratio points to higher internal profitability.</li>
+                        <li><strong>RAROC:</strong> Risk-Adjusted Return on Capital; adjusting performance metrics for underlying exposure hazards.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Pricing Asymmetry Discussion</div>
+                    <p><strong>Prompt:</strong> <em>"Why does an institutional blue-chip firm secure capital at 7% while an early-stage startup faces interest rates of 14%? Break down the specific components."</em></p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Loan Pricing Scenarios</div>
+                    <p><strong>Task:</strong> Give students two distinct loan cases. Using the core formula, cohorts run quantitative analyses to establish target commercial loan rates[cite: 14].</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 7</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 7 &bull; Governance &amp; Compliance</div>
+            <div class="slide-title">Regulations Governing Global &amp; National Credit Operations</div>
+        </div>
+        <div class="slide-body">
+            <p style="margin-bottom: 15px;">Lending practices are governed by central banking laws and statutory regulations to safeguard systemic financial stability, maintain transparency, and protect consumer interests[cite: 15].</p>
+            
+            <div class="grid-2">
+                <div class="card" style="border-left: 4px solid #0A2540;">
+                    <h4 style="margin-bottom:6px;">Capital Adequacy &amp; Basel Accords</h4>
+                    <p style="font-size:0.95rem;">Mandates that banking corporations hold minimum capital reserves relative to risk-weighted assets to absorb unexpected loan default write-offs.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #0A2540;">
+                    <h4 style="margin-bottom:6px;">Asset Classification Mandates</h4>
+                    <p style="font-size:0.95rem;">Standardizes the rigid classification of loan portfolios into Standard Assets versus Non-Performing Assets (NPAs) based on precise past-due parameters (e.g., the 90-day bucket).</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #0A2540; margin-top:-15px;">
+                    <h4 style="margin-bottom:6px;">KYC / Anti-Money Laundering (AML)</h4>
+                    <p style="font-size:0.95rem;">Statutory compliance requirements to map out true beneficiary identities, preventing banking networks from being exploited for illicit money laundering or fraud.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #0A2540; margin-top:-15px;">
+                    <h4 style="margin-bottom:6px;">Priority &amp; Fair Lending Codes</h4>
+                    <p style="font-size:0.95rem;">Directives requiring balanced capital deployment to key sectors (SMEs, Agriculture) alongside clear transparency in recovery actions.</p>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Regulatory Debate</div>
+                    <p><strong>Prompt:</strong> <em>"Do intensive regulatory frameworks protect the macroeconomy from asset bubbles, or do they restrict a bank's capacity to spur local commerce?"</em></p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Compliance Impact Assessment</div>
+                    <p><strong>Activity:</strong> Student cohorts map a recent central bank policy update to analyze its operational impact on corporate risk appetites.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 8</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 8 &bull; Fund-Based Facilities</div>
+            <div class="slide-title">Working Capital Architecture: Cash Credit vs. Overdraft</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2" style="margin-bottom: 20px;">
+                <div class="card" style="border-top: 4px solid #0A2540;">
+                    <h3 style="color:#0A2540; margin-bottom:8px;">1. Cash Credit (CC)</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">A specialized short-term fund-based facility extended to commercial enterprises to meet day-to-day working capital requirements[cite: 17].</p>
+                    <ul style="font-size:0.9rem; padding-left:15px;">
+                        <li><strong>Lien-backed Underwriting:</strong> Sanctioned credit limits are directly tied to tangible security, typically inventory or trade receivables[cite: 18].</li>
+                        <li><strong>Interest Accrual Rule:</strong> Charges apply strictly to the actual capital pulled from the limit, not the total sanctioned amount[cite: 19].</li>
+                        <li><strong>Example:</strong> A business with a ₹5 Lakh CC limit draws ₹2 Lakh to settle trade payables; interest accumulates only on that ₹2 Lakh outflow[cite: 20].</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 4px solid #D4AF37;">
+                    <h3 style="color:#0A2540; margin-bottom:8px;">2. Overdraft (OD)</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">An account flexibility option enabling account holders to withdraw capital beyond their positive balance up to a capped ceiling[cite: 21].</p>
+                    <ul style="font-size:0.9rem; padding-left:15px;">
+                        <li><strong>Account Linking:</strong> Directly tied to existing transaction engines (Current or Savings checking balances)[cite: 23].</li>
+                        <li><strong>Operational Flexibility:</strong> Covers short-term gaps; interest applies only on the overdrawn amount until it is cleared[cite: 22].</li>
+                        <li><strong>Example:</strong> An account balance sits at ₹10,000. An operational check clears for ₹15,000. The account enters a ₹5,000 OD position, activating interest charges on that balance[cite: 23, 24].</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Structural Differentiation</div>
+                    <p><strong>Discussion Prompt:</strong> Ask students to identify the operational differences. If both products charge interest only on utilization, why do banks separate them? [cite: 19, 22]</p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Corporate Suitability Analysis</div>
+                    <p><strong>Activity:</strong> Students analyze corporate operational descriptions to recommend either a Cash Credit facility or a temporary Overdraft line.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Faculty: Ms. Zoya Kazmi</span>
+            <span>Slide 9</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 9 &bull; Trade &amp; Structured Finance</div>
+            <div class="slide-title">Short-Term Instruments: Demand Loans &amp; Bill Finance</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 10px;">Demand Loans</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">A loan structure where the lending institution retains the right to call for full repayment at any moment, without a fixed maturity timeline[cite: 24].</p>
+                    <ul style="font-size:0.9rem; margin-bottom:15px;">
+                        <li>Interest applies to the entire lump sum disbursed from day one[cite: 26].</li>
+                        <li>Typically secured via liquid or tangible collateral (e.g., Gold Loans, fixed deposits)[cite: 25, 27].</li>
+                    </ul>
+                    <div class="card" style="padding:12px; background:#F8FAFC;">
+                        <strong>Example:</strong> A standard gold loan is a type of demand loan; the bank can call for full repayment at any time if risk profiles surge[cite: 27].
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 10px;">Bill Finance: Drawee Bill Scheme</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">A credit structure designed to optimize B2B transactions inside supply chains[cite: 29].</p>
+                    <ul style="font-size:0.9rem; margin-bottom:15px;">
+                        <li>The buyer (drawee) arranges for bank acceptance of a bill of exchange[cite: 28].</li>
+                        <li>The bank pays the supplier immediately, bypassing counterparty payment delays[cite: 28, 29].</li>
+                        <li>The bank collects the full payment from the buyer on the bill's formal maturity date[cite: 30].</li>
+                    </ul>
+                    <div class="card" style="padding:12px; background:#F8FAFC;">
+                        <strong>Example:</strong> A manufacturing buyer accepts a supplier's invoice bill; the bank pays the supplier upfront and collects from the buyer 60 days later[cite: 30].
+                    </div>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Liquidity Matching</div>
+                    <p><strong>Prompt:</strong> <em>"If a company is facing sudden supply chain delays, should they seek a demand loan or leverage bill finance infrastructure?"</em></p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Financing Allocation Matrix</div>
+                    <p><strong>Activity:</strong> Students match a series of corporate cash requirements with the correct short-term credit product alternative.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 10</span>
+        </div>
+    </div>
+
+
+    <div class="slide">
+        <div class="slide-header">
+            <div class="slide-tag">Lecture 10 &bull; Execution Liquidity</div>
+            <div class="slide-title">Bill Discounting Mechanics &amp; Cash Delivery Modes</div>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 10px;">Bill Discounting Mechanics</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;">A credit mechanism where a seller exchanges an unpaid bill of exchange for immediate cash from a bank before it matures[cite: 31].</p>
+                    <ul style="font-size:0.9rem; margin-bottom:12px;">
+                        <li>The bank deducts an upfront discount charge (interest fee) and disburses the net balance[cite: 32].</li>
+                        <li>At maturity, the bank collects the full face value from the buyer[cite: 32].</li>
+                    </ul>
+                    <div class="card" style="padding:10px; background:#F0FFF4; font-size:0.85rem;">
+                        <strong>Operational Flow Example:</strong> A supplier sells goods worth ₹1 Lakh due in 90 days. They discount the bill with their bank for ₹98,000 today. The bank collects the full ₹1 Lakh at day 90[cite: 33].
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #0A2540; margin-bottom: 10px;">Modes of Cash Delivery</h3>
+                    <p style="font-size:0.95rem; margin-bottom:10px;"><strong>Cash Delivery</strong> governs the technical mechanics used to disburse sanctioned loan capital to a borrower[cite: 34].</p>
+                    <ul style="font-size:0.9rem;">
+                        <li><strong>Direct Cash Outflow:</strong> Physical currency disbursement (typically restricted to minor retail loans).</li>
+                        <li><strong>Account Transfer:</strong> Direct electronic credit to the borrower's operating current/savings account[cite: 35].</li>
+                        <li><strong>Third-Party Disbursal:</strong> Funds are routed directly to a vendor or seller (e.g., car dealership, real estate escrow), minimizing risk[cite: 35].</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="interaction-panel">
+                <div class="panel-block panel-discussion">
+                    <div class="panel-title">⏱️ Slot 1: Working Capital Optimization</div>
+                    <p><strong>Prompt:</strong> Ask students: <em>"How does bill discounting accelerate a firm's cash conversion cycle without increasing long-term balance sheet liabilities?"</em> [cite: 33]</p>
+                </div>
+                <div class="panel-block panel-activity">
+                    <div class="panel-title">💡 Slot 3: Delivery Channel Optimization</div>
+                    <p><strong>Activity:</strong> Students evaluate risk scenarios to select the best delivery mode (e.g., account credit vs. direct third-party payment) to prevent fund diversion[cite: 35].</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 11</span>
+        </div>
+    </div>
+
+
+    <div class="slide" style="border-left-color: #D4AF37;">
+        <div class="slide-header">
+            <div class="slide-tag">Course Integration &bull; Key Takeaways</div>
+            <div class="slide-title">Unit 1 Summary: Master Review Matrix</div>
+        </div>
+        <div class="slide-body">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; margin-bottom: 25px;">
+                <thead>
+                    <tr style="background: #0A2540; color: #ffffff;">
+                        <th style="padding: 12px; border: 1px solid #CBD5E0;">Core Pillar</th>
+                        <th style="padding: 12px; border: 1px solid #CBD5E0;">Primary Learning Point</th>
+                        <th style="padding: 12px; border: 1px solid #CBD5E0;">Risk Action Item</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;"><strong>Credit Fundamentals</strong></td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Lending channels deploy capital to drive systemic economic growth[cite: 1].</td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Align credit extensions with realistic repayment cash flows[cite: 4].</td>
+                    </tr>
+                    <tr style="background: #F8FAFC;">
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;"><strong>Underwriting Frameworks</strong></td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">The Seven C's evaluate a borrower's qualitative and quantitative risk profile[cite: 6].</td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Verify data points against independent credit bureau reports[cite: 7].</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;"><strong>Pricing &amp; Compliance</strong></td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Interest pricing models must account for funding costs and risk premiums[cite: 13, 14].</td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Maintain capital buffers in line with Basel Accord mandates.</td>
+                    </tr>
+                    <tr style="background: #F8FAFC;">
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;"><strong>Credit Facilities</strong></td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Match funding needs to the right tool (CC, OD, or Bill Finance)[cite: 17, 21, 31].</td>
+                        <td style="padding: 12px; border: 1px solid #CBD5E0;">Use third-party disbursement channels to prevent fund diversion[cite: 35].</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card" style="background: #EBF8FF; border-color: #BEE3F8; font-weight: 500; text-align: center; color: #2B6CB0;">
+                📢 <strong>Preparation Note for Next Week:</strong> Review case studies on long-term corporate insolvency ahead of the Lecture 2 workshop.
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Subject: Financial Credit &amp; Risk Analysis</span>
+            <span>Slide 12</span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
